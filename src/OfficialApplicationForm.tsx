@@ -18,7 +18,7 @@ function SchoolHeader({ subtitle }: { subtitle?: string }) {
     <>
       <header className="of-header">
         <div className="of-logo">
-          <img src="/bnr-logo.png" alt="BNR Public School" />
+          <img src={`${import.meta.env.BASE_URL}bnr-logo.png`} alt="BNR Public School" />
         </div>
         <div className="of-meta">
           <p className="of-trust">Jai Maruthi Social Welfare Trust (R)</p>

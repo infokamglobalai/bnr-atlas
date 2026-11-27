@@ -62,7 +62,7 @@ function Slip({
       <div className="bnr-slip-copy">{copyLabel}</div>
       <div className="bnr-slip-header">
         <div className="bnr-slip-logo">
-          <img src="/bnr-logo.png" alt="BNR Public School" />
+          <img src={`${import.meta.env.BASE_URL}bnr-logo.png`} alt="BNR Public School" />
         </div>
         <div className="bnr-slip-school">
           <p className="bnr-slip-trust">Sri Jai Maruthi Social Welfare Trust</p>
