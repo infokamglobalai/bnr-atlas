@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>BNR Public School – Student Admission Application Form</title>
+  <style>
+    :root {
+      --blue: #0b4f8a;
+      --blue-mid: #1565a8;
+      --teal: #1d7473;
+      --cyan: #03a2c2;
+      --mustard: #ffc830;
+      --line: #8aa4bd;
+      --ink: #1a2433;
+      --muted: #4a5568;
+      --office-bg: #e8f2fb;
+      --border: #2f6fa8;
+    }
+
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: #d7dee8;
+      color: var(--ink);
+      font-family: "Times New Roman", Times, "Liberation Serif", serif;
+    }
+
+    .toolbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 16px;
+      background: #0b4f8a;
+      color: #fff;
+      box-shadow: 0 2px 8px rgba(0,0,0,.18);
+    }
+    .toolbar strong { margin-right: 8px; font-family: Arial, sans-serif; font-size: 13px; }
+    .toolbar button {
+      border: 0;
+      background: #fff;
+      color: var(--blue);
+      font-family: Arial, sans-serif;
+      font-weight: 700;
+      font-size: 13px;
+      padding: 9px 14px;
+      cursor: pointer;
+    }
+    .toolbar button.secondary {
+      background: transparent;
+      color: #fff;
+      border: 1px solid rgba(255,255,255,.55);
+    }
+    .toolbar .hint {
+      width: 100%;
+      text-align: center;
+      font-family: Arial, sans-serif;
+      font-size: 12px;
+      opacity: .9;
+    }
+
+    .sheet-wrap {
+      padding: 24px 12px 40px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .page {
+      width: 210mm;
+      min-height: 297mm;
+      background: #fff;
+      border: 1px solid #9aa8b8;
+      box-shadow: 0 8px 28px rgba(0,0,0,.16);
+      padding: 12mm 12mm 10mm;
+      position: relative;
+    }
+
+    .page-border {
+      border: 1.5px solid var(--blue);
+      outline: 3px solid #fff;
+      outline-offset: -7px;
+      border-image: none;
+      min-height: calc(297mm - 22mm);
+      padding: 7mm 6mm 6mm;
+      position: relative;
+    }
+    .page-border::before {
+      content: "";
+      position: absolute;
+      inset: 2.5mm;
+      border: 1px solid var(--cyan);
+      pointer-events: none;
+    }
+
+    .header {
+      display: grid;
+      grid-template-columns: 78px 1fr;
+      gap: 10px;
+      align-items: center;
+      padding-bottom: 6px;
+      border-bottom: 2.5px solid var(--blue);
+      position: relative;
+    }
+    .header::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -5px;
+      height: 3px;
+      background: var(--mustard);
+    }
+    .logo-box {
+      width: 78px;
+      height: 78px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .logo-box img {
+      width: 78px;
+      height: 78px;
+      object-fit: cover;
+      object-position: left center;
+      /* Official site logo is a wide banner; show the crest on the left */
+    }
+    .school-meta { text-align: center; padding-right: 4px; }
+    .trust {
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      color: var(--teal);
+      font-weight: 700;
+      text-transform: uppercase;
+      margin: 0 0 2px;
+    }
+    .school-name {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 26px;
+      font-weight: 800;
+      color: var(--blue);
+      letter-spacing: 0.5px;
+      line-height: 1.05;
+    }
+    .recognised {
+      margin: 3px 0 0;
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 11px;
+      color: var(--cyan);
+      font-weight: 700;
+    }
+    .address {
+      margin: 4px 0 0;
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 10.5px;
+      color: var(--muted);
+      line-height: 1.35;
+    }
+
+    .title-row {
+      display: grid;
+      grid-template-columns: 1fr 28mm;
+      gap: 10px;
+      margin-top: 12px;
+      align-items: start;
+    }
+    .form-title-block { text-align: center; padding-top: 2px; }
+    .form-title {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--blue);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      border: 1.5px solid var(--blue);
+      display: inline-block;
+      padding: 6px 14px;
+      background: linear-gradient(180deg, #f4faff 0%, #fff 100%);
+    }
+    .meta-grid {
+      margin-top: 8px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5px 12px;
+      text-align: left;
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 11px;
+    }
+    .photo-box {
+      width: 28mm;
+      height: 35mm;
+      border: 1.5px solid var(--blue);
+      background: #fafcfe;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 10px;
+      color: var(--muted);
+      line-height: 1.3;
+      padding: 4px;
+    }
+
+    .section {
+      margin-top: 9px;
+    }
+    .section-head {
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 11.5px;
+      font-weight: 800;
+      color: #fff;
+      background: var(--blue);
+      padding: 4px 8px;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      border: 1px solid var(--blue);
+    }
+    .section-head.teal { background: var(--teal); border-color: var(--teal); }
+    .section-body {
+      border: 1px solid var(--line);
+      border-top: 0;
+      padding: 7px 8px 6px;
+    }
+
+    .row {
+      display: grid;
+      gap: 8px 12px;
+      margin-bottom: 6px;
+    }
+    .row.cols-2 { grid-template-columns: 1fr 1fr; }
+    .row.cols-3 { grid-template-columns: 1fr 1fr 1fr; }
+    .row.cols-4 { grid-template-columns: 1.2fr 0.9fr 0.9fr 0.9fr; }
+
+    .field {
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 10.5px;
+      color: var(--ink);
+    }
+    .field .label {
+      display: block;
+      color: var(--muted);
+      margin-bottom: 2px;
+      font-weight: 700;
+    }
+    .line {
+      border-bottom: 1px solid #6f849a;
+      min-height: 16px;
+      width: 100%;
+    }
+    .line.tall { min-height: 34px; }
+    .line.x-tall { min-height: 48px; }
+
+    .checks {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px 10px;
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 10.5px;
+      margin-top: 2px;
+    }
+    .check {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      white-space: nowrap;
+    }
+    .box {
+      width: 11px;
+      height: 11px;
+      border: 1px solid var(--blue);
+      display: inline-block;
+      flex-shrink: 0;
+    }
+
+    .subhead {
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 10.5px;
+      font-weight: 800;
+      color: var(--blue-mid);
+      margin: 4px 0 5px;
+      padding-bottom: 2px;
+      border-bottom: 1px dashed var(--cyan);
+    }
+
+    .declaration {
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 10.5px;
+      line-height: 1.45;
+      color: var(--ink);
+      text-align: justify;
+      margin: 0 0 10px;
+    }
+
+    .sign-row {
+      display: grid;
+      grid-template-columns: 1.4fr 0.8fr 0.8fr;
+      gap: 16px;
+      margin-top: 18px;
+    }
+    .sign-block {
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 10.5px;
+      text-align: center;
+    }
+    .sign-line {
+      border-top: 1px solid #6f849a;
+      margin-top: 34px;
+      padding-top: 4px;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .office {
+      background: var(--office-bg);
+      border: 1px solid var(--blue);
+    }
+    .office .section-head {
+      background: #0e5f9e;
+    }
+    .page-no {
+      position: absolute;
+      right: 8mm;
+      bottom: 4mm;
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 9.5px;
+      color: var(--muted);
+    }
+    .footer-note {
+      margin-top: 8px;
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 9px;
+      color: var(--muted);
+      text-align: center;
+    }
+    .accent-bar {
+      height: 4px;
+      background: linear-gradient(90deg, var(--blue), var(--cyan), var(--mustard));
+      margin: 8px 0 0;
+    }
+
+    @media screen {
+      .preview-label {
+        width: 210mm;
+        font-family: Arial, Helvetica, sans-serif;
+        font-size: 12px;
+        color: #334155;
+        font-weight: 700;
+      }
+    }
+
+    @media print {
+      @page {
+        size: A4 portrait;
+        margin: 0;
+      }
+      body { background: #fff; }
+      .toolbar { display: none !important; }
+      .sheet-wrap { padding: 0; gap: 0; }
+      .preview-label { display: none !important; }
+      .page {
+        width: 210mm;
+        min-height: 297mm;
+        height: 297mm;
+        border: none;
+        box-shadow: none;
+        margin: 0;
+        page-break-after: always;
+        break-after: page;
+      }
+      .page:last-child {
+        page-break-after: auto;
+        break-after: auto;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="toolbar">
+    <strong>BNR Public School · Official Application Form Preview</strong>
+    <button type="button" onclick="window.print()">Print Application Form</button>
+    <button type="button" class="secondary" onclick="window.print()">Download as PDF</button>
+    <button type="button" class="secondary" onclick="window.print()">Print Preview</button>
+    <div class="hint">Tip: In the print dialog, choose “Save as PDF” / “Microsoft Print to PDF” to download. Navigation buttons are hidden when printing.</div>
+  </div>
+
+  <div class="sheet-wrap">
+    <div class="preview-label">Page 1 of 2 · A4 Portrait</div>
+
+    <!-- PAGE 1 -->
+    <section class="page" aria-label="Application Form Page 1">
+      <div class="page-border">
+        <header class="header">
+          <div class="logo-box">
+            <img src="bnr-logo.png" alt="BNR Public School Logo" />
+          </div>
+          <div class="school-meta">
+            <p class="trust">Jai Maruthi Social Welfare Trust (R)</p>
+            <h1 class="school-name">BNR PUBLIC SCHOOL</h1>
+            <p class="recognised">(Recognised by Govt. of Karnataka)</p>
+            <p class="address">
+              No. 48-51, Babanna Layout, Mallasandra, T. Dasarahalli, Bengaluru - 560057<br />
+              Helpline: +91 82963 04442 · Email: bnrips@gmail.com
+            </p>
+          </div>
+        </header>
+        <div class="accent-bar"></div>
+
+        <div class="title-row">
+          <div class="form-title-block">
+            <h2 class="form-title">Student Admission Application Form</h2>
+            <div class="meta-grid">
+              <div class="field"><span class="label">Application Number</span><div class="line"></div></div>
+              <div class="field"><span class="label">Academic Year</span><div class="line"></div></div>
+              <div class="field"><span class="label">Application Date</span><div class="line"></div></div>
+              <div class="field"><span class="label">Applying Grade</span><div class="line"></div></div>
+            </div>
+          </div>
+          <div class="photo-box">Student<br />Photograph<br />(Passport size)</div>
+        </div>
+
+        <div class="section">
+          <div class="section-head">1. Student Details</div>
+          <div class="section-body">
+            <div class="row cols-2">
+              <div class="field" style="grid-column: 1 / -1"><span class="label">Student Full Name (in BLOCK letters)</span><div class="line"></div></div>
+              <div class="field"><span class="label">Date of Birth (DD / MM / YYYY)</span><div class="line"></div></div>
+              <div class="field"><span class="label">Gender</span>
+                <div class="checks" style="margin-top:6px">
+                  <span class="check"><span class="box"></span> Male</span>
+                  <span class="check"><span class="box"></span> Female</span>
+                  <span class="check"><span class="box"></span> Other</span>
+                </div>
+              </div>
+              <div class="field"><span class="label">Blood Group</span><div class="line"></div></div>
+              <div class="field"><span class="label">Nationality</span><div class="line"></div></div>
+              <div class="field"><span class="label">Mother Tongue</span><div class="line"></div></div>
+              <div class="field"><span class="label">Aadhaar Number (optional on form)</span><div class="line"></div></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section">
+          <div class="section-head">2. Grade Applied For</div>
+          <div class="section-body">
+            <div class="checks">
+              <span class="check"><span class="box"></span> Pre-Nursery</span>
+              <span class="check"><span class="box"></span> Pre-LKG</span>
+              <span class="check"><span class="box"></span> Pre-UKG</span>
+              <span class="check"><span class="box"></span> Grade 1</span>
+              <span class="check"><span class="box"></span> Grade 2</span>
+              <span class="check"><span class="box"></span> Grade 3</span>
+              <span class="check"><span class="box"></span> Grade 4</span>
+              <span class="check"><span class="box"></span> Grade 5</span>
+              <span class="check"><span class="box"></span> Grade 6</span>
+              <span class="check"><span class="box"></span> Grade 7</span>
+              <span class="check"><span class="box"></span> Grade 8</span>
+              <span class="check"><span class="box"></span> Grade 9</span>
+              <span class="check"><span class="box"></span> Grade 10</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="section">
+          <div class="section-head">3. Parent Details</div>
+          <div class="section-body">
+            <div class="subhead">Father’s Details</div>
+            <div class="row cols-2">
+              <div class="field" style="grid-column:1/-1"><span class="label">Father’s Full Name</span><div class="line"></div></div>
+              <div class="field"><span class="label">Occupation</span><div class="line"></div></div>
+              <div class="field"><span class="label">Mobile Number</span><div class="line"></div></div>
+              <div class="field" style="grid-column:1/-1"><span class="label">Email Address</span><div class="line"></div></div>
+            </div>
+
+            <div class="subhead">Mother’s Details</div>
+            <div class="row cols-2">
+              <div class="field" style="grid-column:1/-1"><span class="label">Mother’s Full Name</span><div class="line"></div></div>
+              <div class="field"><span class="label">Occupation</span><div class="line"></div></div>
+              <div class="field"><span class="label">Mobile Number</span><div class="line"></div></div>
+              <div class="field" style="grid-column:1/-1"><span class="label">Email Address</span><div class="line"></div></div>
+            </div>
+
+            <div class="subhead">Guardian Details (if applicable)</div>
+            <div class="row cols-3">
+              <div class="field"><span class="label">Guardian Name</span><div class="line"></div></div>
+              <div class="field"><span class="label">Relationship</span><div class="line"></div></div>
+              <div class="field"><span class="label">Contact Number</span><div class="line"></div></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section">
+          <div class="section-head">4. Previous School Details</div>
+          <div class="section-body">
+            <div class="row cols-2">
+              <div class="field" style="grid-column:1/-1"><span class="label">Previous School Name</span><div class="line"></div></div>
+              <div class="field"><span class="label">Previous Class</span><div class="line"></div></div>
+              <div class="field"><span class="label">Previous Board</span><div class="line"></div></div>
+              <div class="field" style="grid-column:1/-1"><span class="label">Transfer Certificate Available</span>
+                <div class="checks" style="margin-top:6px">
+                  <span class="check"><span class="box"></span> Yes</span>
+                  <span class="check"><span class="box"></span> No</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="page-no">Page 1 of 2</div>
+      </div>
+    </section>
+
+    <div class="preview-label">Page 2 of 2 · A4 Portrait</div>
+
+    <!-- PAGE 2 -->
+    <section class="page" aria-label="Application Form Page 2">
+      <div class="page-border">
+        <header class="header">
+          <div class="logo-box">
+            <img src="bnr-logo.png" alt="BNR Public School Logo" />
+          </div>
+          <div class="school-meta">
+            <p class="trust">Jai Maruthi Social Welfare Trust (R)</p>
+            <h1 class="school-name">BNR PUBLIC SCHOOL</h1>
+            <p class="recognised">(Recognised by Govt. of Karnataka)</p>
+            <p class="address">Student Admission Application Form · Continuation Sheet</p>
+          </div>
+        </header>
+        <div class="accent-bar"></div>
+
+        <div class="section">
+          <div class="section-head">5. Address Details</div>
+          <div class="section-body">
+            <div class="row cols-2">
+              <div class="field" style="grid-column:1/-1"><span class="label">House Number / Street</span><div class="line"></div></div>
+              <div class="field"><span class="label">Area</span><div class="line"></div></div>
+              <div class="field"><span class="label">City</span><div class="line"></div></div>
+              <div class="field"><span class="label">State</span><div class="line"></div></div>
+              <div class="field"><span class="label">PIN Code</span><div class="line"></div></div>
+              <div class="field" style="grid-column:1/-1"><span class="label">Permanent Address (if different from above)</span><div class="line x-tall"></div></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section">
+          <div class="section-head teal">6. Application Fee Details</div>
+          <div class="section-body">
+            <div class="row cols-3">
+              <div class="field"><span class="label">Application Fee</span><div class="line" style="font-weight:700;padding-top:2px">₹ 100</div></div>
+              <div class="field"><span class="label">Payment Date</span><div class="line"></div></div>
+              <div class="field"><span class="label">Payment Status</span>
+                <div class="checks" style="margin-top:6px">
+                  <span class="check"><span class="box"></span> Paid</span>
+                  <span class="check"><span class="box"></span> Pending</span>
+                </div>
+              </div>
+              <div class="field" style="grid-column:1/-1"><span class="label">Payment Mode</span>
+                <div class="checks" style="margin-top:6px">
+                  <span class="check"><span class="box"></span> Cash</span>
+                  <span class="check"><span class="box"></span> UPI</span>
+                  <span class="check"><span class="box"></span> Bank Transfer</span>
+                </div>
+              </div>
+              <div class="field"><span class="label">Transaction Reference Number</span><div class="line"></div></div>
+              <div class="field"><span class="label">Receipt Number</span><div class="line"></div></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section">
+          <div class="section-head">7. Parent / Guardian Declaration</div>
+          <div class="section-body">
+            <p class="declaration">
+              I hereby declare that the information provided in this application form is true and correct to the best of my knowledge.
+              I understand that submitting this application does not guarantee admission.
+            </p>
+            <div class="sign-row">
+              <div class="sign-block"><div class="sign-line">Parent / Guardian Signature</div></div>
+              <div class="sign-block"><div class="sign-line">Date</div></div>
+              <div class="sign-block"><div class="sign-line">Place</div></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section office">
+          <div class="section-head">8. Office Use Only</div>
+          <div class="section-body">
+            <div class="row cols-3">
+              <div class="field"><span class="label">Enquiry Number</span><div class="line"></div></div>
+              <div class="field"><span class="label">Application Number</span><div class="line"></div></div>
+              <div class="field"><span class="label">Application Fee Status</span><div class="line"></div></div>
+              <div class="field" style="grid-column:1/-1"><span class="label">Documents Received</span><div class="line tall"></div></div>
+              <div class="field"><span class="label">Verified By</span><div class="line"></div></div>
+              <div class="field" style="grid-column:2/-1"><span class="label">Remarks</span><div class="line"></div></div>
+            </div>
+            <div class="sign-row" style="grid-template-columns:1fr 1fr; margin-top:28px">
+              <div class="sign-block"><div class="sign-line">Authorized Signature</div></div>
+              <div class="sign-block"><div class="sign-line">School Seal / Date</div></div>
+            </div>
+          </div>
+        </div>
+
+        <p class="footer-note">
+          This is an official document of BNR Public School · Jai Maruthi Social Welfare Trust (R) · Bengaluru
+        </p>
+        <div class="page-no">Page 2 of 2</div>
+      </div>
+    </section>
+  </div>
+</body>
+</html>
